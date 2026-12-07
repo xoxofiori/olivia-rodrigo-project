@@ -57,6 +57,7 @@ body {
 }
 
 .topbar__essay {
+  margin-left: auto;              /* always on the right */
   padding: .45em 1.1em;
   border: 1.5px solid var(--ink);
   border-radius: 10px;
@@ -638,3 +639,37 @@ body {
   stroke-linejoin: round;
   letter-spacing: .02em;
 }
+
+
+/* ---------- Sources: small button bottom right + its pop-up ---------- */
+.sources-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 16px;
+  z-index: 20;                   /* above the scene, below the pop-ups */
+  padding: .4em .95em;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  background: var(--bar-pink);
+  font: 600 clamp(.66rem, .75vw, .8rem)/1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+  transition: background .2s, color .2s;
+}
+.sources-btn:hover,
+.sources-btn:focus-visible { background: var(--ink); color: var(--bar-pink); }
+
+.sources h2 {
+  margin: 1.5em 0 .5em;
+  font: 500 1.15em/1.2 "Playfair Display", Georgia, serif;
+}
+.sources ul { margin: 0; padding: 0; list-style: none; }
+.sources li {
+  margin: 0 0 .7em;
+  padding-left: 1.6em;
+  text-indent: -1.6em;           /* hanging indent, like a works cited page */
+}
+.sources a { color: #b4416a; }
