@@ -1,0 +1,656 @@
+/* ==========================================================
+   Olivia Rodrigo – Visual Culture Project
+   One-window landing page. Plain CSS, no frameworks.
+   Textures come from the SVG filters defined in index.html.
+   ========================================================== */
+
+:root {
+  --bar-h: clamp(56px, 4.5vw, 90px);
+  --bar-pink: #fcb0c9;
+  --ink: #231a1f;
+
+  /* where the back of the meadow meets the walls, measured from the bottom */
+  --horizon: 33%;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;            /* one window, no scrolling */
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: #000;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  flex: 0 0 var(--bar-h);
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3.5vw;
+  background: var(--bar-pink);
+}
+
+.topbar__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 30px;
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.topbar__menu span {
+  display: block;
+  height: 2px;
+  background: var(--ink);
+}
+
+.topbar__logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Snell Roundhand", "Brush Script MT", "Segoe Script", cursive;
+  font-size: calc(var(--bar-h) * .62);
+  line-height: 1;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.topbar__essay {
+  padding: .55em 1.3em;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  font-size: clamp(.8rem, 1vw, 1rem);
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.topbar__essay:hover,
+.topbar__essay:focus-visible {
+  background: var(--ink);
+  color: var(--bar-pink);
+}
+
+/* ---------- Scene ----------
+   Layout follows the reference photo: moon upper left, stars across the
+   sky, the hill on the left, the stage large and centred as the focus,
+   the mural to its right, and rocks in the foreground. */
+.scene {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.scene > * { position: absolute; }
+.scene { container-type: size; }
+/* only the six clickable elements take the mouse; everything else is scenery */
+.scene > *, .wardrobe > * { pointer-events: none; }   /* lets children size against the scene (cqw / cqh) */
+.defs { width: 0; height: 0; }
+
+.sky {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 50% 45% at 20% 14%, rgba(80, 60, 75, .3), transparent 70%),
+    linear-gradient(#020203 0%, #07070b 50%, #14131b 66%);
+}
+
+/* Moon photo, warmed to the reference's pink-white */
+.moon {
+  left: 15%;
+  top: 5%;
+  height: 19%;
+  aspect-ratio: 1;
+  filter:
+    sepia(.18) saturate(1.35) hue-rotate(-48deg) brightness(1.12)
+    drop-shadow(0 0 1vh rgba(255, 228, 236, .6))
+    drop-shadow(0 0 5vh rgba(255, 205, 222, .3))
+    var(--halo);
+}
+
+/* Holographic foil stars (cut from the reference) */
+.stars { inset: 0; }
+.star {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  height: var(--s);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(var(--r));
+}
+
+/* Hill on the left, behind the stage */
+.hill {
+  left: 0;
+  bottom: var(--horizon);
+  width: 36%;
+  height: 36%;
+}
+
+/* Back of the meadow, behind the stage and walls */
+.ground {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--horizon) + 2%);
+  background: linear-gradient(#141d0e 0%, #22301a 30%, #33461f 100%);
+  filter: url(#f-grit);
+}
+
+/* Curtain stage from the reference: large, centred, the focus of the page */
+.stage {
+  left: 28%;
+  width: 44%;
+  aspect-ratio: 1.32;
+  bottom: calc(var(--horizon) - 4%);
+  filter: drop-shadow(0 0 2.5vh rgba(255, 214, 228, .35)) var(--halo);
+}
+
+/* Soft pink light behind the stage so the eye goes there first */
+.spotlight {
+  left: 18%;
+  width: 64%;
+  top: 2%;
+  bottom: 20%;
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 55%,
+    rgba(255, 200, 222, .26) 0%, rgba(255, 190, 215, .1) 45%, transparent 72%);
+}
+
+/* Mural photo. Its left edge starts exactly where the stage ends,
+   so "OR" and "you" are never hidden. */
+.mural {
+  filter: var(--halo);
+  left: 72%;
+  width: 28%;
+  aspect-ratio: 387 / 242;
+  bottom: calc(var(--horizon) - 5%);
+}
+
+/* ---------- Foreground ---------- */
+.meadow {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(var(--horizon) + 3%);
+}
+
+/* ---------- Outfits on dress forms ----------
+   Each mannequin is a 1:2 box. Inside it, positions are in % of that box,
+   worked out from where each garment sits in its source photo. */
+.wardrobe {
+  left: -0.5%;
+  bottom: 0;
+  width: min(33cqw, 60cqh);   /* full height on wide screens, shrinks on narrow ones */
+  aspect-ratio: 0.6;
+}
+.wardrobe > * { position: absolute; }
+
+/* soft pink light behind the forms; also blurs the busy grass so they stand out */
+.wardrobe__backdrop {
+  inset: 36% 16% 22% -4%;   /* torsos only; stops short of the stage */
+  background: radial-gradient(ellipse 50% 46% at 50% 50%, rgba(255, 214, 228, .30), rgba(255, 200, 220, .12) 55%, transparent 78%);
+  -webkit-backdrop-filter: blur(4px) brightness(.8);
+  backdrop-filter: blur(4px) brightness(.8);
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
+}
+
+.mannequin {
+  margin: 0;
+  height: 52%;
+  aspect-ratio: 1 / 2;
+  filter: drop-shadow(0 1vh 1.2vh rgba(0, 0, 0, .45)) var(--halo);
+}
+.mannequin > * { position: absolute; }
+.mannequin svg { inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* the stand bases are ink drawings: lift them to a light tan so they read against the grass */
+.mannequin__base { bottom: 0; filter: sepia(1) saturate(1.3) brightness(1.55); }
+.mannequin__outfit,
+.mannequin__choker,
+.mannequin__sleeve { max-width: none; }
+
+/* white tank + jeans */
+.mannequin--casual { left: -3%; bottom: 7%; }
+.mannequin--casual .mannequin__base   { left: 30%; width: 40%; }
+/* tank under, jeans tucked over it at the waist, slip-ons at the foot of the stand */
+.mannequin--casual .mannequin__tank  { left: 27.9%; top: 13.5%; width: 44.5%; }
+.mannequin--casual .mannequin__jeans { left: 23.9%; top: 39.5%; width: 50.9%; }
+.mannequin__shoes { left: 34%; bottom: -2%; width: 31%; }
+
+/* black leather babydoll + choker */
+.mannequin--black { left: 20.5%; bottom: 8.5%; }
+.mannequin--black .mannequin__base   { left: 26%; width: 48%; }
+.mannequin--black .mannequin__outfit { left: 18.5%; top: 12.4%; width: 62%; }
+.mannequin--black .mannequin__choker { left: 42.9%; top: 9.2%; width: 14.6%; }
+
+/* white babydoll with puff sleeves */
+/* a smaller form, so the dress covers it */
+.mannequin--white { left: 46.5%; bottom: 7.5%; height: 42%; }
+.mannequin--white .mannequin__base   { left: 15%; width: 70%; }
+/* the photo's bodice is tilted ~7°, so level it around the bodice centre
+   (the guitar strap that crossed it in the photo has been painted out) */
+.mannequin--white .mannequin__outfit {
+  left: 15.65%; top: 11%; width: 93%;
+  transform-origin: 36.9% 7.9%;
+  transform: rotate(7deg);
+}
+/* puff sleeves overlap the ends of the bodice so the dress reads as one piece */
+.mannequin__sleeve { width: 16%; top: 14.5%; }
+.mannequin__sleeve--left  { left: 19.5%; }
+.mannequin__sleeve--right { left: 64.5%; transform: scaleX(-1); }
+
+/* guitar: pivots on its heart-shaped body, neck leaning up-left onto the white form */
+.guitar {
+  left: 69.4%;
+  bottom: 1.5%;
+  width: 57.4%;
+  transform-origin: 20% 56%;     /* centre of the heart body */
+  transform: rotate(-99deg);     /* neck leans up-left onto the white form */
+  z-index: 1;                    /* above the front flowers */
+  filter: drop-shadow(.6vh .8vh 1vh rgba(0, 0, 0, .5)) var(--halo);
+}
+
+/* ---------- SNL figure, centre stage ----------
+   Scaled by height only, so the illustration keeps its exact proportions.
+   Her body (not the raised arm) is what's centred: it sits at 59% of the image width. */
+.snl {
+  left: 50%;
+  bottom: 15%;
+  height: min(64cqh, 35cqw);   /* stays in scale with the stage on narrower windows */
+  aspect-ratio: 292 / 1092;
+  transform: translateX(-59%);
+  filter: drop-shadow(0 .6vh .8vh rgba(0, 0, 0, .45)) var(--halo);
+}
+
+/* ---------- Album covers in the grass ---------- */
+.cover {
+  width: 11%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  filter: drop-shadow(0 .8vh 1.2vh rgba(0, 0, 0, .55)) var(--halo);
+  z-index: 3;   /* above the grain and vignette, so they keep the original photos' lighting */
+}
+.cover--guts  { left: 65.75%; bottom: 5%;   transform: rotate(-5deg); }
+.cover--swing { left: 74.25%; bottom: 4.6%; transform: rotate(4deg); }
+.meadow-covers {
+  left: 63.25%;
+  bottom: 1.5%;
+  width: 26%;
+  height: 5.5%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.meadow-front {
+  left: 0;
+  bottom: 0;
+  width: 34%;
+  height: 11%;
+  pointer-events: none;
+}
+
+.rock {
+  overflow: visible;
+  filter: drop-shadow(0 .8vh 1.2vh rgba(0, 0, 0, .5));
+}
+.rock--small {
+  left: 24%;
+  bottom: -7%;
+  width: 20%;
+  height: 15%;
+}
+
+/* ---------- Photo finish: film grain + vignette ---------- */
+.grain {
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  opacity: .18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.vignette {
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 72% at 50% 45%, transparent 50%, rgba(0, 0, 0, .5) 100%);
+}
+
+
+/* ==========================================================
+   Full essay: a magazine-style sheet that opens over the homepage.
+   Shown when the URL is #essay (the "Full Essay" button links there),
+   so it works without JavaScript; script.js adds Esc to close.
+   ========================================================== */
+.essay {
+  display: none;
+  position: fixed;
+  inset: var(--bar-h) 0 0 0;       /* below the pink bar, which stays visible */
+  z-index: 50;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4vh 4vw 8vh;
+}
+.essay:target { display: block; }
+
+/* the scene stays visible behind, dimmed and softly blurred */
+.essay__backdrop {
+  position: fixed;
+  inset: var(--bar-h) 0 0 0;
+  background: rgba(12, 8, 14, .45);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  cursor: zoom-out;
+}
+
+.essay__sheet {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 64px) clamp(22px, 5vw, 64px) clamp(36px, 6vw, 72px);
+  background: #fff;
+  color: #1b1b1b;
+  box-shadow: 0 2vh 6vh rgba(0, 0, 0, .5);
+  font-family: "EB Garamond", "Iowan Old Style", "Palatino", Georgia, serif;
+  font-size: clamp(16px, 1.15vw, 18.5px);
+  line-height: 1.42;
+  animation: essay-in .35s ease-out;
+}
+@keyframes essay-in { from { opacity: 0; transform: translateY(2vh); } }
+
+.essay__close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font: 600 12px/1 system-ui, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #1b1b1b;
+  text-decoration: none;
+  padding: 8px 12px;
+  border: 1.5px solid #1b1b1b;
+  border-radius: 10px;
+}
+.essay__close:hover, .essay__close:focus-visible { background: #fcb0c9; }
+
+.essay__meta {
+  margin: 0 0 1.6em;
+  font: 13px/1.4 system-ui, sans-serif;
+  color: #555;
+  text-align: left !important;
+  padding-right: 90px;   /* clear of the close button */
+}
+
+.essay__title {
+  margin: 0 0 .55em;
+  font-family: "Playfair Display", "Didot", "Bodoni 72", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(34px, 4.4vw, 58px);
+  line-height: 1.08;
+  text-align: center;
+}
+.essay__title span { display: block; }
+
+.essay__sheet p {
+  margin: 0 0 1.1em;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* rows like the reference: a column of pictures beside a column of text */
+.essay__row {
+  display: grid;
+  grid-template-columns: 37% 1fr;
+  gap: 1.6em;
+  align-items: start;
+  margin: .4em 0 1.6em;
+}
+.essay__row--figure-right { grid-template-columns: 1fr 37%; }
+.essay__row--narrow-figure { grid-template-columns: 1fr 30%; }
+.essay__row p:last-child { margin-bottom: 0; }
+
+.essay__stack { display: grid; gap: .75em; }
+
+.essay__sheet figure { margin: 0; }
+.essay__sheet img { display: block; width: 100%; height: auto; }
+.essay__sheet figcaption {
+  margin-top: .45em;
+  font-size: .82em;
+  font-style: italic;
+  color: #555;
+  text-align: center;
+}
+.essay__sheet figcaption i { font-style: normal; }
+
+.essay__wide { margin: .4em 0 1.6em; }
+.essay__video video { display: block; width: 100%; height: auto; aspect-ratio: 1276 / 720; background: #000; }
+
+@media (max-width: 640px) {
+  .essay__row, .essay__row--figure-right, .essay__row--narrow-figure { grid-template-columns: 1fr; }
+}
+
+
+/* ==========================================================
+   Clickable elements: a pink halo on hover / keyboard focus.
+   Elements in one group (the three mannequins + guitar, the two
+   covers) light up together; script.js adds .is-hot to the group.
+   ========================================================== */
+[data-hotspot] {
+  pointer-events: auto !important;
+  cursor: pointer;
+  --halo: drop-shadow(0 0 0 transparent) drop-shadow(0 0 0 transparent) drop-shadow(0 0 0 transparent);
+  transition: filter .25s ease;
+}
+[data-hotspot].is-hot {
+  --halo:
+    drop-shadow(0 0 .35vh #ffd3e2)
+    drop-shadow(0 0 1.2vh rgba(255, 128, 182, .95))
+    drop-shadow(0 0 3vh rgba(255, 150, 196, .6));
+}
+[data-hotspot]:focus { outline: none; }
+
+/* smaller titles for the element pop-ups, and the link back to the full essay */
+.essay__title--small { font-size: clamp(30px, 3.6vw, 48px); text-align: left; }
+.essay__more { text-align: right !important; font-style: italic; margin-top: 1.6em !important; }
+.essay__more a { color: #c2306a; text-decoration: none; border-bottom: 1px solid currentColor; }
+.essay__pair { display: grid; grid-template-columns: 1fr 1fr; gap: .75em; }
+.essay__pair figcaption { grid-column: 1 / -1; }
+
+/* ==========================================================
+   Magazine spread pop-ups (horizontal page that fits the screen),
+   used by the costumes pop-up (#wardrobe).
+   ========================================================== */
+.essay--mag:target {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 2.5vh 2.5vw;
+}
+.mag {
+  position: relative;
+  width: min(95vw, calc((100dvh - var(--bar-h) - 5vh) * 1.6));
+  aspect-ratio: 16 / 10;
+  background: #fff;
+  color: #1b1b1b;
+  overflow: hidden;
+  container-type: size;
+  box-shadow: 0 2vh 6vh rgba(0, 0, 0, .5);
+  animation: essay-in .35s ease-out;
+  font-family: "EB Garamond", "Iowan Old Style", "Palatino", Georgia, serif;
+}
+.mag > * { position: absolute; margin: 0; }
+
+/* same type as the essay: grey sans meta line, Playfair title, Garamond paragraphs */
+.mag__meta { left: 3cqw; top: 4.4cqh; font: 1.65cqh/1.4 system-ui, sans-serif; color: #555; }
+.mag__title { left: 3cqw; top: 8.5cqh; font: 400 7.4cqh/1.05 "Playfair Display", Georgia, serif; letter-spacing: -.01em; }
+
+.mag__col { width: 24.5cqw; font-size: 1.16cqw; line-height: 1.36; z-index: 3; }
+.mag__col p { margin: 0 0 .7em; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.mag__col--a { left: 3cqw; top: 20cqh; }
+.mag__col--b { right: 3cqw; top: 12cqh; }
+
+/* section numbers, in the text and on the matching outfit */
+.mag__n {
+  display: inline-grid;
+  place-items: center;
+  width: 1.55em;
+  height: 1.55em;
+  margin-right: .4em;
+  border: 1px solid #1b1b1b;
+  border-radius: 50%;
+  background: #fff;
+  font: 400 .9em/1 "Playfair Display", Georgia, serif;
+  vertical-align: .05em;
+}
+.mag__more { text-align: right !important; font-style: italic; margin-top: 1em !important; }
+.mag__more a { color: #c2306a; text-decoration: none; border-bottom: 1px solid currentColor; }
+
+/* the six cut-out outfits, in show order */
+.mag__figs { left: 29cqw; right: 29cqw; top: 0; bottom: 0; z-index: 2; transform: translateY(-14cqh); }
+.mag__fig {
+  position: absolute;
+  bottom: 0;
+  height: auto;
+  filter: drop-shadow(.3cqw .5cqh .6cqh rgba(0, 0, 0, .28));
+}
+.mag__fig--white   { left: -4%;  height: 40cqh; z-index: 1; }
+.mag__fig--pink    { left: 12%;  height: 72cqh; z-index: 2; }
+.mag__fig--leather { left: 28%;  height: 48cqh; z-index: 3; }
+.mag__fig--blue    { left: 40%;  height: 41.7cqh; z-index: 7; }
+.mag__fig--red     { left: 57%;  height: 42cqh; z-index: 6; }
+.mag__fig--encore  { left: 70%;  height: 64cqh; z-index: 5; }
+.mag__tag { position: absolute; z-index: 8; margin: 0; font-size: 2.3cqh; box-shadow: 0 .3cqh .8cqh rgba(0,0,0,.25); }
+.mag__tag--1 { left: 1%;  bottom: 30%; }
+.mag__tag--2 { left: 13%; bottom: 52%; }
+.mag__tag--3 { left: 30%; bottom: 33%; }
+.mag__tag--4 { left: 47.5%; bottom: 19%; }
+.mag__tag--5 { left: 84%; bottom: 19%; }
+.mag__tag--6 { left: 92%; bottom: 44%; }
+
+.mag__close { top: 2.2cqh; right: 1.6cqw; background: #fff; z-index: 9; }
+
+/* tall, narrow screens (phones): keep the spread readable and let it scroll sideways */
+@media (max-aspect-ratio: 1/1) {
+  .essay--mag:target { place-items: start; overflow: auto; }
+  .mag { width: 900px; }
+  .mag__close { right: auto; left: 1.6cqw; }
+  .mag__meta { top: 9cqh; }
+  .mag__title { top: 12cqh; }
+  .mag__col--a { top: 23cqh; }
+}
+
+/* ==========================================================
+   Albums pop-up (#albums): a scrapbook page, same type as the essay
+   ========================================================== */
+.book { background: #fbfaf7; }
+.book__ribbon {
+  left: 2.6cqw; top: -1cqh; width: 2.1cqw; height: 84cqh; z-index: 4;
+  background: repeating-linear-gradient(0deg, #f6bccb 0 2px, #eba6b9 2px 3px);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 1.6cqw), 0 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
+}
+.book__photo { left: 6.4cqw; top: 4.5cqh; width: 32cqw; height: 91cqh; z-index: 1; margin: 0; }
+.book__photo video {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  box-shadow: 0 .6cqh 1.6cqh rgba(0,0,0,.22);
+}
+.book__photo figcaption {
+  position: absolute; left: .8cqw; bottom: .8cqh;
+  font: 1.45cqh/1 system-ui, sans-serif; color: rgba(255,255,255,.85);
+  text-shadow: 0 1px 2px rgba(0,0,0,.5);
+}
+
+/* the two album covers, as printed photos in the envelope spot (not cropped) */
+.book__covers { left: 40cqw; top: 5cqh; width: 38cqw; height: 41cqh; margin: 0; z-index: 2; }
+.book__cover {
+  position: absolute; top: 0; width: 49%; aspect-ratio: 1; object-fit: contain;
+  background: #fff; padding: .55cqw; box-sizing: border-box;
+  box-shadow: 0 .5cqh 1.4cqh rgba(0,0,0,.28);
+}
+.book__cover--guts  { left: 1%;  top: 7%; transform: rotate(-4deg); }
+.book__cover--swing { left: 49%; top: 2%; transform: rotate(4deg); }
+.book__covers figcaption {
+  position: absolute; left: 2%; right: 2%; bottom: 0; text-align: center;
+  font: italic 1.9cqh/1.3 "EB Garamond", Georgia, serif; color: #555;
+}
+
+/* stamp with the title */
+.book__stamp-wrap { right: 3.4cqw; top: 11cqh; width: 16cqw; height: 34cqh; z-index: 3; filter: drop-shadow(0 .4cqh .8cqh rgba(0,0,0,.18)); transform: rotate(2deg); }
+.book__stamp {
+  --r: .55cqw;
+  width: 100%; height: 100%; display: grid; place-items: center; box-sizing: border-box; padding: 1.4cqw;
+  background: #fcecf0;
+  -webkit-mask: radial-gradient(var(--r) at var(--r) var(--r), #0000 97%, #000) calc(-1 * var(--r)) calc(-1 * var(--r)) / calc(2 * var(--r)) calc(2 * var(--r)) round,
+                linear-gradient(#000 0 0) 50% / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat;
+          mask: radial-gradient(var(--r) at var(--r) var(--r), #0000 97%, #000) calc(-1 * var(--r)) calc(-1 * var(--r)) / calc(2 * var(--r)) calc(2 * var(--r)) round,
+                linear-gradient(#000 0 0) 50% / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat;
+}
+.book__title {
+  margin: 0; text-align: center;
+  font: italic 400 6cqh/1.02 "Playfair Display", Georgia, serif; color: #c4607e;
+  outline: 1px solid rgba(196, 96, 126, .35); outline-offset: 1.2cqw;
+}
+
+/* cream note with the paragraph, taped on */
+.book__note {
+  left: 36cqw; right: 3.2cqw; top: 50cqh; bottom: 4.5cqh; z-index: 3;
+  box-sizing: border-box; padding: 3.4cqh 2.4cqw 2.2cqh;
+  background: #f5f0e4; box-shadow: 0 .6cqh 1.6cqh rgba(0,0,0,.22);
+  font-family: "EB Garamond", "Iowan Old Style", Georgia, serif; color: #1b1b1b;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.book__note p { margin: 0; font-size: 1.24cqw; line-height: 1.34; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.book__note .book__meta {
+  display: flex; justify-content: space-between; gap: 1em; text-align: left;
+  font: 1.55cqh/1.3 system-ui, sans-serif; color: #666; margin-top: 1.2cqh;
+}
+.book__meta a { font: italic 2cqh/1 "EB Garamond", Georgia, serif; color: #c2306a; text-decoration: none; border-bottom: 1px solid currentColor; white-space: nowrap; }
+.book__tape {
+  position: absolute; left: 30%; top: -2.6cqh; width: 15cqw; height: 5.4cqh; transform: rotate(-3deg);
+  background:
+    radial-gradient(circle, rgba(255,240,200,.95) 0 1.5px, transparent 2px) 0 0 / 1.6cqw 1.6cqw,
+    radial-gradient(circle, rgba(255,255,255,.8) 0 1px, transparent 1.5px) .8cqw .8cqw / 1.6cqw 1.6cqw,
+    rgba(222, 150, 165, .82);
+  clip-path: polygon(0 8%, 3% 0, 7% 10%, 11% 0, 100% 0, 97% 15%, 100% 30%, 97% 50%, 100% 70%, 97% 88%, 100% 100%, 0 100%, 3% 80%, 0 60%, 3% 40%, 0 22%);
+}
+.book__star { width: 2.6cqw; fill: url(#book-gold); filter: drop-shadow(0 .2cqh .3cqh rgba(0,0,0,.35)); z-index: 5; }
+.book__star--a { left: 34cqw; top: 75cqh; transform: rotate(-12deg); }
+.book__star--b { left: 34.6cqw; bottom: 2.2cqh; width: 2.1cqw; transform: rotate(14deg); }
+
+/* ==========================================================
+   Wall pop-up (#wall): illustrated, animated Melrose mural
+   ========================================================== */
+.essay__sheet .essay__mural { margin: .2em 0 1.6em; }
+.essay__mural svg { display: block; width: 100%; height: auto; border-radius: 2px; }
+.mural__or { font-family: "Snell Roundhand", "Brush Script MT", "Segoe Script", cursive; font-weight: 700; }
+.mural__words {
+  font-family: "Gochi Hand", "Bradley Hand", cursive;
+  font-size: 50px;
+  fill: #f4aec0;
+  stroke: #33252e;
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
+  letter-spacing: .02em;
+}

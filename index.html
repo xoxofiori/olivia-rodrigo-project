@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Olivia Rodrigo: A Visual Culture Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=EB+Garamond:ital,wght@0,400;1,400&family=Gochi+Hand&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== TOP BAR ===== -->
+  <header class="topbar">
+    <button class="topbar__menu" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <a class="topbar__logo" href="index.html" aria-label="Home">OR</a>
+
+    <a class="topbar__essay" href="#essay">Full Essay</a>
+  </header>
+
+  <!-- ===== SCENE (fills the rest of the window) ===== -->
+  <main class="scene" aria-label="A night garden with a curtained stage beside the pink Melrose mural">
+
+    <!-- Shared SVG textures for the drawn parts (hill, ground, rocks) -->
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="f-grit" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="4" result="n"/>
+          <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+          <feComponentTransfer in="g" result="g2">
+            <feFuncR type="linear" slope="0.9" intercept="0.05"/>
+            <feFuncG type="linear" slope="0.9" intercept="0.05"/>
+            <feFuncB type="linear" slope="0.9" intercept="0.05"/>
+          </feComponentTransfer>
+          <feBlend in="SourceGraphic" in2="g2" mode="overlay" result="m"/>
+          <feComposite in="m" in2="SourceAlpha" operator="in"/>
+        </filter>
+
+        <filter id="f-grass" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="1.2 0.25" numOctaves="2" seed="14" result="n"/>
+          <feDiffuseLighting in="n" surfaceScale="0.9" diffuseConstant="1.1" lighting-color="#ffffff" result="lit">
+            <feDistantLight azimuth="250" elevation="50"/>
+          </feDiffuseLighting>
+          <feBlend in="SourceGraphic" in2="lit" mode="multiply" result="m"/>
+          <feComposite in="m" in2="SourceAlpha" operator="in"/>
+        </filter>
+
+        <linearGradient id="g-rock" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#dedbd3"/>
+          <stop offset="0.55" stop-color="#a8a59d"/>
+          <stop offset="1" stop-color="#5e5b55"/>
+        </linearGradient>
+        <filter id="f-rock" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="6" seed="8" result="n"/>
+          <feDiffuseLighting in="n" surfaceScale="8" diffuseConstant="1.25" lighting-color="#ffffff" result="lit">
+            <feDistantLight azimuth="235" elevation="40"/>
+          </feDiffuseLighting>
+          <feBlend in="SourceGraphic" in2="lit" mode="multiply" result="tex"/>
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="4" seed="2" result="lich"/>
+          <feColorMatrix in="lich" type="matrix"
+            values="0 0 0 0 0.6  0 0 0 0 0.64  0 0 0 0 0.44  -7 0 0 0 3.4" result="lichC"/>
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="6" result="speck"/>
+          <feColorMatrix in="speck" type="matrix"
+            values="0 0 0 0 0.12  0 0 0 0 0.12  0 0 0 0 0.12  -10 0 0 0 4.2" result="speckC"/>
+          <feMerge result="all"><feMergeNode in="tex"/><feMergeNode in="lichC"/><feMergeNode in="speckC"/></feMerge>
+          <feComposite in="all" in2="SourceAlpha" operator="in"/>
+        </filter>
+
+        <!-- Cartoon dress form, drawn to match the illustration's ink style.
+             viewBox units: 200 wide x 400 tall; the outfits are placed in the same units. -->
+        <linearGradient id="g-form" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#e9d9ca"/>
+          <stop offset="0.45" stop-color="#fbf3ec"/>
+          <stop offset="1" stop-color="#dcc8b6"/>
+        </linearGradient>
+        <linearGradient id="g-iron" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#a5826a"/>
+          <stop offset="0.5" stop-color="#e2c5ab"/>
+          <stop offset="1" stop-color="#9a775f"/>
+        </linearGradient>
+        <symbol id="dress-form" viewBox="0 0 200 400">
+          <!-- pole -->
+          <rect x="96.5" y="160" width="7" height="190" rx="2" fill="url(#g-iron)"/>
+          <rect x="93" y="338" width="14" height="6" rx="2" fill="#a07a60"/>
+          <!-- heart finial -->
+          <path d="M100,21 C93,15 91,8 96,5.5 C98.5,4.5 100,6.5 100,8 C100,6.5 101.5,4.5 104,5.5 C109,8 107,15 100,21 Z"
+                fill="none" stroke="#a07a60" stroke-width="2.2" stroke-linejoin="round"/>
+          <rect x="98.6" y="20" width="2.8" height="7" fill="#a07a60"/>
+          <!-- neck -->
+          <rect x="86" y="27" width="28" height="27" fill="url(#g-form)" stroke="#a8826a" stroke-width="1.4"/>
+          <ellipse cx="100" cy="27.5" rx="14.5" ry="3.6" fill="#c09c80" stroke="#a07a60" stroke-width="1"/>
+          <!-- torso -->
+          <path d="M86,50 C78,54 66,54 60,60 C55,66 55,78 58,90 C60,104 66,112 68,120 C66,132 60,140 60,152 C60,160 62,164 64,166 L136,166 C138,164 140,160 140,152 C140,140 134,132 132,120 C134,112 140,104 142,90 C145,78 145,66 140,60 C134,54 122,54 114,50 Z"
+                fill="url(#g-form)" stroke="#a8826a" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M100,56 C99,80 99,110 100,164" fill="none" stroke="#c9b3a1" stroke-width="1"/>
+          <ellipse cx="100" cy="166" rx="36" ry="4" fill="#d9c5b3" stroke="#a8826a" stroke-width="1.4"/>
+        </symbol>
+        <linearGradient id="g-hill" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#a3a063"/>
+          <stop offset="1" stop-color="#5d5f34"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div class="sky"></div>
+
+    <!-- moon photo -->
+    <img class="moon" src="images/moon.png" alt="The moon: open the full essay" data-hotspot="essay" tabindex="0" role="button">
+
+    <!-- holographic foil stars cut from the reference (placed by script.js) -->
+    <div class="stars" aria-hidden="true"></div>
+
+    <svg class="hill" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,4 C25,6 55,16 100,32 L100,40 L0,40 Z" fill="url(#g-hill)" filter="url(#f-grass)"/>
+    </svg>
+
+    <div class="ground"></div>
+
+    <!-- pink mural: the Melrose Ave. wall photo -->
+    <img class="mural" src="images/mural.png" data-hotspot="wall" tabindex="0" role="button"
+         alt="Pink wall on Melrose Avenue painted with the OR logo and the words you seem pretty sad for a girl so in love">
+
+    <!-- curtain stage from the reference: the centrepiece -->
+    <div class="spotlight" aria-hidden="true"></div>
+    <img class="stage" src="images/stage.png" alt="The stage: open The Unraveled Tour" data-hotspot="stage" tabindex="0" role="button">
+
+    <!-- meadow of grass and flowers, painted by script.js -->
+    <canvas class="meadow" aria-hidden="true"></canvas>
+
+    <!-- SNL performance: the "snl" figure from the fan illustration, redrawn in the red
+         dress from the rain performance, arm raised with the mic -->
+    <img class="snl" src="images/snl-girl.png" data-hotspot="avatar" tabindex="0" role="button" alt="Cartoon Olivia Rodrigo in a red dress, arm raised holding a microphone">
+
+    <!-- ===== Three outfits on dress forms (left side) =====
+         Each form is a 200 x 400 box; the outfit photos are placed in % of it. -->
+    <!-- the group scales as one, so it never crowds the stage in narrow windows -->
+    <div class="wardrobe">
+    <div class="wardrobe__backdrop" aria-hidden="true"></div>
+    <figure class="mannequin mannequin--casual" data-hotspot="wardrobe" tabindex="0" role="button" aria-label="White tank top, jeans and checkered slip-on sneakers on a dress form">
+      <svg viewBox="0 0 200 400" aria-hidden="true"><use href="#dress-form"/></svg>
+      <img class="mannequin__base" src="images/stand-base-2.png" alt="">
+      <img class="mannequin__outfit mannequin__tank" src="images/tank.png" alt="White scoop-neck tank top">
+      <img class="mannequin__outfit mannequin__jeans" src="images/jeans.png" alt="Light-wash straight-leg jeans">
+      <img class="mannequin__shoes" src="images/vans.png" alt="Black and white checkered slip-on sneakers">
+    </figure>
+
+    <figure class="mannequin mannequin--black" data-hotspot="wardrobe" tabindex="-1" aria-label="Black leather babydoll dress and lace choker on a dress form">
+      <svg viewBox="0 0 200 400" aria-hidden="true"><use href="#dress-form"/></svg>
+      <img class="mannequin__base" src="images/stand-base-1.png" alt="">
+      <img class="mannequin__outfit" src="images/outfit-black.png" alt="Black leather babydoll dress">
+      <img class="mannequin__choker" src="images/choker.png" alt="Black lace choker">
+    </figure>
+
+    <figure class="mannequin mannequin--white" data-hotspot="wardrobe" tabindex="-1" aria-label="White babydoll dress with puff sleeves on a dress form">
+      <svg viewBox="0 0 200 400" aria-hidden="true"><use href="#dress-form"/></svg>
+      <img class="mannequin__base" src="images/stand-base-3.png" alt="">
+      <img class="mannequin__outfit" src="images/outfit-white.png" alt="White babydoll dress">
+      <img class="mannequin__sleeve mannequin__sleeve--left" src="images/outfit-white-sleeve.png" alt="">
+      <img class="mannequin__sleeve mannequin__sleeve--right" src="images/outfit-white-sleeve.png" alt="">
+    </figure>
+
+    <!-- pink heart guitar leaning on the white dress form -->
+    <img class="guitar" src="images/guitar.png" data-hotspot="wardrobe" tabindex="-1" alt="Pink heart-shaped electric guitar">
+    </div>
+
+    <!-- flowers in front of the stands, painted by script.js -->
+    <canvas class="meadow-front" aria-hidden="true"></canvas>
+
+    <!-- album covers standing in the grass -->
+    <img class="cover cover--guts" data-hotspot="albums" tabindex="0" role="button" src="images/cover-guts.jpg" alt="GUTS album cover: Olivia Rodrigo lying on a purple backdrop, wearing GUTS letter rings">
+    <img class="cover cover--swing" data-hotspot="albums" tabindex="-1" src="images/cover-swing.jpg" alt="Album cover: Olivia Rodrigo hanging upside down from a swing against a blue sky">
+    <!-- grass painted over the covers' bottom edges, by script.js -->
+    <canvas class="meadow-covers" aria-hidden="true"></canvas>
+
+    <svg class="rock rock--small" viewBox="0 0 200 110" aria-hidden="true">
+      <path d="M8,110 C2,80 18,48 55,34 C92,20 150,22 178,46 C198,64 200,90 196,110 Z" fill="url(#g-rock)" filter="url(#f-rock)"/>
+    </svg>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+  </main>
+
+  <!-- ===== Full essay: opens over the homepage (the scene stays visible behind it) ===== -->
+  <section class="essay" id="essay" role="dialog" aria-modal="true" aria-labelledby="essay-title">
+    <a class="essay__backdrop" href="#" aria-label="Close essay"></a>
+
+    <article class="essay__sheet">
+      <a class="essay__close" href="#" aria-label="Close essay">Close <span aria-hidden="true">&times;</span></a>
+
+      <p class="essay__meta">Fiori Lee &middot; Professor Burton &amp; Mrs. Carcara &middot; AHIS100 Visual Culture &middot; 7 December 2026</p>
+
+      <div class="essay__row essay__row--figure-left">
+        <div class="essay__stack">
+          <img src="images/essay/fig1-guts.jpg" alt="GUTS album cover">
+          <figure>
+            <img src="images/essay/fig1-sad.jpg" alt="you seem pretty sad for a girl so in love album cover: Rodrigo upside down on a swing">
+            <figcaption>Figure 1: the <i>GUTS</i> cover (top) and the <i>you seem pretty sad</i> cover (bottom)</figcaption>
+          </figure>
+        </div>
+        <div>
+          <h1 class="essay__title" id="essay-title">Unraveling on a World Stage: <span>Olivia Rodrigo</span></h1>
+          <p>Olivia Rodrigo is a prolific producer of images. Three albums, two world tours, and years of social media offer infinite visual material. This essay focuses on the rollout of <i>you seem pretty sad for a girl so in love</i> and The Unraveled Tour, which opened on September 25, 2026. In this era, Rodrigo doesn’t simply sing about growing up, but stages it. Across the rollout and tour, she literalizes the passage from girlhood to womanhood in materials her audience can watch change: a repainted wall, a stage stripped of its flowers, a dress that dissolves in the rain. She also uses these materials to circulate, so fans become both witnesses to her coming of age and the ones carry it outward. Marshall McLuhan’s claim that “the medium is the message” explains why. He argues that the form of technology and medium shapes human perception more deeply than the specific content itself it carries. And Rodrigo’s transformation lands because it is staged in media that change physically, right in front of our eyes.</p>
+        </div>
+      </div>
+
+      <p>The GUTS World Tour, her previous tour, ended in August 2025. Rodrigo marked that moment as the end of the “GUTS era,” not just the end of a tour. This phrasing completes an era in her life not solely a run of shows. On April 1, 2026, she archived every post on her Instagram, renewing her profile into a blank slate. Erasing her feed is now new: she cleared her page before her debut, <i>SOUR</i>, as well. The wipe is Rodrigo’s ritual for beginning again, but what matters is what replaces it each time. The new feed opened with a single image of her hanging upside down on a park swing in a pale pink babydoll dress and black Mary Janes, facing the sky, her new album cover. The pose and outfit choices are all props of childhood: the playground swing, her dress collar, and the shoes. Furthermore, none of these elements are presented at rest. She swings almost to the point of tipping over, and the photograph catches her mid-motion, on the cusp of falling. Her face is turned up towards the sky rather than posed at the camera, so the image does not pose her for the viewer. It catches her in a private moment of motion, as we have walked in rather than being shown. This album cover is characterized by imbalance and motion and Rodrigo stages the distortion purposefully. This is a progression from the stillness of her previous album cover where she’s lying down to now being airborne and off-kilter, the way growing up feels.</p>
+
+      <div class="essay__row essay__row--figure-right">
+        <div>
+          <p>In March 2026, a mural on Los Angeles’s beloved Melrose Avenue began to change color. Over several days, a wall of purple, the color that had defined Olivia Rodrigo’s first two albums, was gradually painted over into pink. By April 2, the word “love” on the wall was covered with a new phrase: <i>you seem pretty sad for a girl so in love,</i> the title of her third album. Passerbyer watched an artist’s identity and brand image being repainted, one coat at a time.</p>
+          <p>Rodrigo transitions away from a color she had owned for five years, a color that was her entire brand, and affiliated herself with a new one, publicly and gradually, on a wall. Even the album title broke her habit of one-word album names. Rodrigo describes the record as her “first time being in an adult relationship.” Before a single song was released to the public, she stages these moments that show change and evolution in her art and her own personal growth. The two halves of the rollout also use opposite media. The Instagram wipe happened instantly, on screens, for her followers; the mural changed slowly, in paint, for anyone walking by. Following McLuhan, the medium shapes the message: the feed announced a clean break, but the wall made the change gradual and physical, closer to how growing up actually happens.</p>
+        </div>
+        <div class="essay__stack">
+          <img src="images/essay/fig2-purple.jpg" alt="The Melrose Avenue mural painted purple with the OR logo">
+          <figure>
+            <img src="images/essay/fig2-pink.jpg" alt="The same mural repainted pink with the album title">
+            <figcaption>Figure 2: the LA mural, purple and then pink</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="essay__row essay__row--figure-left">
+        <figure>
+          <img src="images/essay/fig3-tour.jpg" alt="Rodrigo singing on a stage covered in flowers">
+          <figcaption>Figure 3: <i>you seem pretty sad for a girl so in love</i> tour set</figcaption>
+        </figure>
+        <p>If the rollout announced change, The Unraveled Tour performs it. The show is built through seasons, moving from spring through winter and back to spring. It folds her songs from all three albums into that single year, a cyclical production. Most of the flowers are gone after summer and in winter, a piano rises out of the stage. The garden is not just a backdrop but acts as a clock.</p>
+      </div>
+
+      <div class="essay__row essay__row--figure-right essay__row--narrow-figure">
+        <p>Rodrigo’s costumes are one of the prime examples of this literal, staged transformation. She opens the show waking up in a bed of flowers, wearing a custom white dress from Dilara Findikoglu’s <i>Cage of Innocence,</i> SS2026 collection. Findikoglu designed her collection around shedding the societal pressures tied to purity and “clean” expectations, treating white clothing as “virtue as restraint.” Opening the show in this piece presents her innocence as something placed on her from outside, a cage the rest of the concert shows her breaking out of. As the show progresses, the outfits move away from that opening. She pays tribute to her GUTS-era as iconic Rodrigo staples return: a hot-pink vest and pants, and her signature babydoll dress remade in black leather with a matching choker by R&amp;M Leathers. The choker comes from their Miss Leathers collection on fetishwear and pageantry, a far cry from the first act’s innocence. This ties back to the backlash Rodrigo faced from her babydoll dresses, accused on infantilisation and sexualisation, to which she called it “how we really normalise pedophilia in our culture.” With this revised look, the silhouette of girlhood remains, but its materials has hardened.</p>
+        <figure>
+          <img src="images/essay/fig4-leather.jpg" alt="Rodrigo performing in a black leather babydoll dress and choker">
+          <figcaption>Figure 4: Black leather babydoll dress with R&amp;M Leathers matching choker</figcaption>
+        </figure>
+      </div>
+
+      <p>However, the most literalized transformation occurs in the final winter stage. Rodrigo sits at her piano in a white dress by Hussein Chalayan and sings “drivers license,” her release in 2021 that made her famous at seventeen. She then moves into “the cure,” a song about her realization that love does not fix everything. After writing countless songs about love and relationships, this was a breakthrough piece—evidence of her maturity and actualization that love alone cannot resolve the uncertainty of growing up. As Rodgrio belts “I’m unraveled” in the bridge of “the cure,” artificial rain falls onto the stage, and the paper dress dissolves off her body to reveal a cherry-red corseted bodysuit underneath. For the tour, Chalayan and Rodrigo’s longtime stylists designed the dress to “reveal a sense of vulnerability.” Rodrigo has described her album the same way: by the time it reaches “the cure,” she said, “all the artifice is stripped away.” While she sings her breakout song, the simple dress that represents her seventeen self, physically dissolves. And “the cure” is a direct correlation to this vulnerability that comes with growing up and realizing that the way one sees the world changes over time. This concept of literal unraveling comes from “the cure” and characterizes her tour and even its title.</p>
+
+      <figure class="essay__wide">
+        <img src="images/essay/fig5-dissolve.jpg" alt="Four photos of the white paper dress dissolving in stage rain to reveal a red corset">
+        <figcaption>Figure 5: Hussein Chalayan’s dissolving dress in 4 stages</figcaption>
+      </figure>
+
+      <p>The sequence is also engineered. Chalayan and his team spent half a year developing the dress. The rain, timing, and reveal repeat perfectly on cue every performance. Rodrigo’s vulnerability is real but also designed for her audience to watch. That juxtaposition is the result of growing up in front of an audience that has watched her since childhood. Even her most exposed moments are produced and the transformation itself is a product. Signed preorders of the album sold out in under an hour, and every night thousands of paying fans watch the dress dissolve on cue. Her coming of age is sincere, and it is sold, and the two are intertwined. The encore resolves the transformation without denying it. Rodrigo returns to the stage with wet hair in a simple white tank top, jeans, and Vans to sing “expectations,” and the stage returns to spring, just how it started. After the most constructed costumes of the tour, she ends in her least performative, stripped down form. Her coming of age is staged as a cycle rather than a linear path where the shedding and renewal is repeated each night.</p>
+
+      <div class="essay__row essay__row--figure-right">
+        <p>McLuhan argued that a medium shapes meaning as much as its content does (if not more), and that some media are “cool,” they leave gaps for audiences to fill.. The album describes growing up, but the live show stages it and is built to include the audience. During “stupid song,” Rodrigo picks flowers from the stage and throws them to the audience. Wristbands light up each season’s color, so every seat is part of the set, and during “expectations” the women in the arena chant while the men take the low lines. Fans do not just watch the transformation but in some ways, they are written into the production of it.</p>
+        <figure>
+          <img src="images/essay/fig6-arena.jpg" alt="An arena lit red by wristbands and phones during the show">
+          <figcaption>Figure 6: Wristbands and phones light up the arena</figcaption>
+        </figure>
+      </div>
+
+      <p>And the performance lasts beyond the show. Within a day of opening night, fan clips of Rodrigo’s dissolving dress went viral across social media, and reactions ranged from awe and mockery, including comparisons to wet toilet paper. This is McLuhan “global village” at the scale of a fandom. That single moment became a shared event that thousands of people saw, argued about, and reposted. The medium also changed the message. In the stadium, under stage lights, blaring music, and live rain, the dissolution read as impactful and vulnerable; in a shaky, low resolution phone clip, cut off from its sound, scale, and place in the setlist, it read to some viewers as a joke.</p>
+
+      <p>The <i>you seem pretty sad for a girl so in love</i> era opens with a girl hanging upside down on a swing and ends, every night, with a woman in jeans and wet hair. With everything in between those two images, Rodrigo turns coming of age from a life experience to an event: something presented, painted, dissolved, and circular. Rodrigo stages her transition from girlhood to womanhood, not as a costume she puts on but as what remains once the clothing of girlhood is shed: the white dress of innocence, the babydoll remade in leather, the paper dress that dissolves mid-song. Womanhood, in this era, is jeans, Vans, and wet hair, the least performed version of herself. Because when the show returns back to spring, that shedding is never finished; she does it all over again every night. Rodrigo stages this transformation, and her audience circulates it, turning one artist’s coming of age into a shared event for a generation that grew up alongside her.</p>
+    </article>
+  </section>
+
+  <section class="essay essay--mag" id="wardrobe" role="dialog" aria-modal="true" aria-labelledby="wardrobe-title">
+    <a class="essay__backdrop" href="#" aria-label="Close"></a>
+    <article class="mag">
+      <p class="mag__meta">The costumes &middot; from “Unraveling on a World Stage” by Fiori Lee</p>
+      <h1 class="mag__title" id="wardrobe-title">The Costumes</h1>
+
+      <div class="mag__col mag__col--a">
+        <p>Rodrigo’s costumes are one of the prime examples of this literal, staged transformation.</p>
+        <p class="mag__sec"><span class="mag__n">1</span>She opens the show waking up in a bed of flowers, wearing a custom white dress from Dilara Findikoglu’s <i>Cage of Innocence,</i> SS2026 collection. Findikoglu designed her collection around shedding the societal pressures tied to purity and “clean” expectations, treating white clothing as “virtue as restraint.” Opening the show in this piece presents her innocence as something placed on her from outside, a cage the rest of the concert shows her breaking out of.</p>
+        <p class="mag__sec"><span class="mag__n">2</span>As the show progresses, the outfits move away from that opening. She pays tribute to her GUTS-era as iconic Rodrigo staples return: a hot-pink vest and pants&hellip;</p>
+        <p class="mag__sec"><span class="mag__n">3</span>&hellip;and her signature babydoll dress remade in black leather with a matching choker by R&amp;M Leathers. The choker comes from their Miss Leathers collection on fetishwear and pageantry, a far cry from the first act’s innocence. This ties back to the backlash Rodrigo faced from her babydoll dresses, accused on infantilisation and sexualisation, to which she called it “how we really normalise pedophilia in our culture.” With this revised look, the silhouette of girlhood remains, but its materials has hardened.</p>
+      </div>
+
+      <div class="mag__col mag__col--b">
+        <p class="mag__sec"><span class="mag__n">4</span>However, the most literalized transformation occurs in the final winter stage. Rodrigo sits at her piano in a white dress by Hussein Chalayan and sings “drivers license,” her release in 2021 that made her famous at seventeen. For the tour, Chalayan and Rodrigo’s longtime stylists designed the dress to “reveal a sense of vulnerability.”</p>
+        <p class="mag__sec"><span class="mag__n">5</span>As Rodgrio belts “I’m unraveled” in the bridge of “the cure,” artificial rain falls onto the stage, and the paper dress dissolves off her body to reveal a cherry-red corseted bodysuit underneath. While she sings her breakout song, the simple dress that represents her seventeen self, physically dissolves.</p>
+        <p class="mag__sec"><span class="mag__n">6</span>The encore resolves the transformation without denying it. Rodrigo returns to the stage with wet hair in a simple white tank top, jeans, and Vans to sing “expectations,” and the stage returns to spring, just how it started. After the most constructed costumes of the tour, she ends in her least performative, stripped down form. Her coming of age is staged as a cycle rather than a linear path where the shedding and renewal is repeated each night.</p>
+        <p class="mag__more"><a href="#essay">Read the full essay &rarr;</a></p>
+      </div>
+
+      <div class="mag__figs">
+        <img class="mag__fig mag__fig--white" src="images/wardrobe/white.png" alt="1: Rodrigo in a white babydoll dress, arm outstretched">
+        <img class="mag__fig mag__fig--pink" src="images/wardrobe/pink.png" alt="2: Rodrigo in a white crop top, hot-pink shorts and checkered Vans">
+        <img class="mag__fig mag__fig--leather" src="images/wardrobe/leather.png" alt="3: Rodrigo in a black leather babydoll dress and choker">
+        <img class="mag__fig mag__fig--blue" src="images/wardrobe/blue.png" alt="4: Rodrigo in the pale paper dress, arms raised in the rain">
+        <img class="mag__fig mag__fig--red" src="images/wardrobe/red.png" alt="5: Rodrigo in the cherry-red corseted bodysuit, arm raised with the mic">
+        <img class="mag__fig mag__fig--encore" src="images/wardrobe/encore.png" alt="6: Rodrigo in a white tank top and jeans, arms up among flowers">
+        <span class="mag__n mag__tag mag__tag--1" aria-hidden="true">1</span>
+        <span class="mag__n mag__tag mag__tag--2" aria-hidden="true">2</span>
+        <span class="mag__n mag__tag mag__tag--3" aria-hidden="true">3</span>
+        <span class="mag__n mag__tag mag__tag--4" aria-hidden="true">4</span>
+        <span class="mag__n mag__tag mag__tag--5" aria-hidden="true">5</span>
+        <span class="mag__n mag__tag mag__tag--6" aria-hidden="true">6</span>
+      </div>
+
+      <a class="essay__close mag__close" href="#" aria-label="Close">Close <span aria-hidden="true">&times;</span></a>
+    </article>
+  </section>
+
+  <section class="essay" id="avatar" role="dialog" aria-modal="true" aria-labelledby="avatar-title">
+    <a class="essay__backdrop" href="#" aria-label="Close"></a>
+    <article class="essay__sheet">
+      <a class="essay__close" href="#" aria-label="Close">Close <span aria-hidden="true">&times;</span></a>
+      <p class="essay__meta">The red dress &middot; from “Unraveling on a World Stage” by Fiori Lee</p>
+      <figure class="essay__wide essay__video">
+        <video src="images/essay/dissolve.mp4" poster="images/essay/dissolve-poster.jpg" autoplay muted loop playsinline controls aria-label="Olivia Rodrigo on stage in the rain as the white paper dress dissolves to reveal a red bodysuit"></video>
+        <figcaption>Video: @chloeandchenelle on Instagram</figcaption>
+      </figure>
+      <div>
+        <div>
+          <h1 class="essay__title essay__title--small" id="avatar-title">The Dissolving Dress</h1>
+          <p>However, the most literalized transformation occurs in the final winter stage. Rodrigo sits at her piano in a white dress by Hussein Chalayan and sings “drivers license,” her release in 2021 that made her famous at seventeen. She then moves into “the cure,” a song about her realization that love does not fix everything. After writing countless songs about love and relationships, this was a breakthrough piece—evidence of her maturity and actualization that love alone cannot resolve the uncertainty of growing up. As Rodgrio belts “I’m unraveled” in the bridge of “the cure,” artificial rain falls onto the stage, and the paper dress dissolves off her body to reveal a cherry-red corseted bodysuit underneath. For the tour, Chalayan and Rodrigo’s longtime stylists designed the dress to “reveal a sense of vulnerability.” Rodrigo has described her album the same way: by the time it reaches “the cure,” she said, “all the artifice is stripped away.” While she sings her breakout song, the simple dress that represents her seventeen self, physically dissolves. And “the cure” is a direct correlation to this vulnerability that comes with growing up and realizing that the way one sees the world changes over time. This concept of literal unraveling comes from “the cure” and characterizes her tour and even its title.</p>
+        </div>
+      </div>
+      <figure class="essay__wide">
+        <img src="images/essay/fig5-dissolve.jpg" alt="Four photos of the white paper dress dissolving in stage rain to reveal a red corset">
+        <figcaption>Figure 5: Hussein Chalayan’s dissolving dress in 4 stages</figcaption>
+      </figure>
+      <p>The sequence is also engineered. Chalayan and his team spent half a year developing the dress. The rain, timing, and reveal repeat perfectly on cue every performance. Rodrigo’s vulnerability is real but also designed for her audience to watch. That juxtaposition is the result of growing up in front of an audience that has watched her since childhood. Even her most exposed moments are produced and the transformation itself is a product. Signed preorders of the album sold out in under an hour, and every night thousands of paying fans watch the dress dissolve on cue. Her coming of age is sincere, and it is sold, and the two are intertwined.</p>
+      <p class="essay__more"><a href="#essay">Read the full essay &rarr;</a></p>
+    </article>
+  </section>
+
+  <section class="essay" id="stage" role="dialog" aria-modal="true" aria-labelledby="stage-title">
+    <a class="essay__backdrop" href="#" aria-label="Close"></a>
+    <article class="essay__sheet">
+      <a class="essay__close" href="#" aria-label="Close">Close <span aria-hidden="true">&times;</span></a>
+      <p class="essay__meta">The stage &middot; from “Unraveling on a World Stage” by Fiori Lee</p>
+      <div class="essay__row essay__row--figure-left">
+        <figure>
+          <img src="images/essay/fig3-tour.jpg" alt="Rodrigo singing on a stage covered in flowers">
+          <figcaption>Figure 3: <i>you seem pretty sad for a girl so in love</i> tour set</figcaption>
+        </figure><div>
+          <h1 class="essay__title essay__title--small" id="stage-title">The Unraveled Tour</h1>
+          <p>If the rollout announced change, The Unraveled Tour performs it. The show is built through seasons, moving from spring through winter and back to spring. It folds her songs from all three albums into that single year, a cyclical production. Most of the flowers are gone after summer and in winter, a piano rises out of the stage. The garden is not just a backdrop but acts as a clock.</p>
+        </div>
+      </div>
+      <p>McLuhan argued that a medium shapes meaning as much as its content does (if not more), and that some media are “cool,” they leave gaps for audiences to fill.. The album describes growing up, but the live show stages it and is built to include the audience. During “stupid song,” Rodrigo picks flowers from the stage and throws them to the audience. Wristbands light up each season’s color, so every seat is part of the set, and during “expectations” the women in the arena chant while the men take the low lines. Fans do not just watch the transformation but in some ways, they are written into the production of it.</p>
+      <figure class="essay__wide">
+        <img src="images/essay/fig6-arena.jpg" alt="An arena lit red by wristbands and phones during the show">
+        <figcaption>Figure 6: Wristbands and phones light up the arena</figcaption>
+      </figure>
+      <p>And the performance lasts beyond the show. Within a day of opening night, fan clips of Rodrigo’s dissolving dress went viral across social media, and reactions ranged from awe and mockery, including comparisons to wet toilet paper. This is McLuhan “global village” at the scale of a fandom. That single moment became a shared event that thousands of people saw, argued about, and reposted. The medium also changed the message. In the stadium, under stage lights, blaring music, and live rain, the dissolution read as impactful and vulnerable; in a shaky, low resolution phone clip, cut off from its sound, scale, and place in the setlist, it read to some viewers as a joke.</p>
+      <p class="essay__more"><a href="#essay">Read the full essay &rarr;</a></p>
+    </article>
+  </section>
+
+  <section class="essay" id="wall" role="dialog" aria-modal="true" aria-labelledby="wall-title">
+    <a class="essay__backdrop" href="#" aria-label="Close"></a>
+    <article class="essay__sheet">
+      <a class="essay__close" href="#" aria-label="Close">Close <span aria-hidden="true">&times;</span></a>
+      <p class="essay__meta">The wall &middot; from “Unraveling on a World Stage” by Fiori Lee</p>
+      <h1 class="essay__title essay__title--small" id="wall-title">The Melrose Mural</h1>
+      <figure class="essay__wide essay__mural">
+        <svg class="mural" viewBox="0 0 1000 600" role="img" aria-labelledby="mural-desc">
+  <desc id="mural-desc">Illustration of the Melrose Avenue wall: a purple wall with a large OR logo is gradually repainted pink, and then “you seem pretty sad for a girl so in love” is written across it.</desc>
+  <defs>
+    <linearGradient id="mural-day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4fa6"/><stop offset=".7" stop-color="#6f95d6"/><stop offset="1" stop-color="#a9c0e6"/></linearGradient>
+    <linearGradient id="mural-dusk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5a93"/><stop offset=".45" stop-color="#b98aac"/><stop offset=".8" stop-color="#e9a6b4"/><stop offset="1" stop-color="#7d86b8"/></linearGradient>
+    <linearGradient id="mural-purple" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a68ce6"/><stop offset="1" stop-color="#9b83db"/></linearGradient>
+    <linearGradient id="mural-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4adbf"/><stop offset=".6" stop-color="#f19fb3"/><stop offset="1" stop-color="#e99aae"/></linearGradient>
+    <radialGradient id="mural-glow"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe3b0" stop-opacity=".5"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+    <clipPath id="mural-wall-clip"><path d="M70,150 H800 V120 H1000 V470 H70 Z"/></clipPath>
+    <clipPath id="mural-sweep"><path d="M-1100,90 L-4.8,90 L-7.1,105 L-1.9,120 L-6.2,135 L-7.8,150 L-1.8,165 L7.5,180 L5.4,195 L4.8,210 L-5.0,225 L0.7,240 L-4.0,255 L-5.9,270 L-7.1,285 L-5.1,300 L7.7,315 L5.9,330 L5.5,345 L5.4,360 L-5.5,375 L-3.4,390 L2.3,405 L4.2,420 L6.4,435 L6.8,450 L-7.4,465 L1.9,480 L-1100,480 Z">
+      <animateTransform attributeName="transform" type="translate" values="70 0;70 0;1012 0;1012 0" keyTimes="0;0.1667;0.6667;1" dur="12s" repeatCount="indefinite"/></path></clipPath>
+    <clipPath id="mural-write"><rect x="100" y="270" height="110" width="0">
+      <animate attributeName="width" values="0;0;882;890;890" keyTimes="0;0.1987;0.6667;0.68;1" dur="12s" repeatCount="indefinite"/></rect></clipPath>
+  </defs>
+
+  <!-- sky: clear day, then a pink dusk -->
+  <rect width="1000" height="600" fill="url(#mural-day)"/>
+  <rect width="1000" height="600" fill="url(#mural-dusk)" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1667;0.7333;0.9767;0.9967;1" dur="12s" repeatCount="indefinite"/></rect>
+  <g fill="#fff" opacity=".35"><ellipse cx="200" cy="60" rx="150" ry="14"/><ellipse cx="560" cy="40" rx="190" ry="11"/><ellipse cx="880" cy="80" rx="120" ry="10"/></g>
+
+  <!-- the purple wall with the OR logo -->
+  <g clip-path="url(#mural-wall-clip)">
+    <rect x="70" y="100" width="930" height="380" fill="url(#mural-purple)"/>
+    <text x="300" y="320" class="mural__or" font-size="230" fill="#4b3f55">OR</text>
+  </g>
+
+  <!-- the pink repaint, rolled across behind the lift -->
+  <g class="mural__pink">
+    <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.9767;0.9967;1" dur="12s" repeatCount="indefinite"/>
+    <g clip-path="url(#mural-wall-clip)"><g clip-path="url(#mural-sweep)">
+      <rect x="70" y="100" width="930" height="380" fill="url(#mural-pink)"/>
+    </g></g>
+    <text x="104" y="232" class="mural__or" font-size="58" fill="#3a2a33" opacity="0">OR
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.1867;0.2267;1" dur="12s" repeatCount="indefinite"/></text>
+    <g clip-path="url(#mural-write)">
+      <text x="108" y="338" class="mural__words" textLength="870" lengthAdjust="spacingAndGlyphs">you seem pretty sad for a girl so in love</text>
+    </g>
+  </g>
+
+  <!-- building details -->
+  <path d="M800,120 V470" stroke="rgba(0,0,0,.12)" stroke-width="2"/>
+  <path d="M70,150 H800 V120 H1000" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/>
+  <path d="M120,420 H780" stroke="rgba(60,40,70,.25)" stroke-width="2"/>
+  <g fill="#3a3a40"><rect x="205" y="286" width="16" height="10" rx="2"/><rect x="905" y="250" width="16" height="10" rx="2"/><rect x="520" y="300" width="14" height="9" rx="2"/></g>
+  <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6667;0.7293;0.9767;0.9967;1" dur="12s" repeatCount="indefinite"/>
+    <circle cx="213" cy="300" r="40" fill="url(#mural-glow)"/><circle cx="913" cy="264" r="44" fill="url(#mural-glow)"/><circle cx="527" cy="312" r="34" fill="url(#mural-glow)"/></g>
+  <g fill="#eef0f0" stroke="#999" stroke-width="1"><rect x="300" y="396" width="26" height="18"/><rect x="470" y="400" width="24" height="16"/></g>
+  <circle cx="921" cy="418" r="6.1" fill="#1d3a1a"/><circle cx="833" cy="466" r="9.9" fill="#47803a"/><circle cx="959" cy="370" r="6.8" fill="#3b6e31"/><circle cx="961" cy="422" r="7.5" fill="#47803a"/><circle cx="835" cy="412" r="6.4" fill="#3b6e31"/><circle cx="953" cy="372" r="5.3" fill="#3b6e31"/><circle cx="887" cy="433" r="9.2" fill="#2f5a28"/><circle cx="994" cy="398" r="7.5" fill="#2f5a28"/><circle cx="913" cy="410" r="6.1" fill="#1d3a1a"/><circle cx="938" cy="399" r="8.4" fill="#3b6e31"/><circle cx="793" cy="378" r="6.4" fill="#47803a"/><circle cx="908" cy="388" r="7.0" fill="#2f5a28"/><circle cx="835" cy="366" r="7.1" fill="#24461f"/><circle cx="972" cy="467" r="9.4" fill="#3b6e31"/><circle cx="774" cy="404" r="10.8" fill="#1d3a1a"/><circle cx="964" cy="459" r="9.1" fill="#24461f"/><circle cx="836" cy="384" r="7.7" fill="#2f5a28"/><circle cx="826" cy="429" r="6.0" fill="#47803a"/><circle cx="772" cy="382" r="6.0" fill="#3b6e31"/><circle cx="994" cy="432" r="7.6" fill="#2f5a28"/><circle cx="865" cy="384" r="5.4" fill="#24461f"/><circle cx="936" cy="429" r="10.8" fill="#47803a"/><circle cx="779" cy="423" r="6.5" fill="#24461f"/><circle cx="798" cy="424" r="9.6" fill="#1d3a1a"/><circle cx="917" cy="384" r="6.2" fill="#1d3a1a"/><circle cx="862" cy="365" r="7.5" fill="#2f5a28"/><circle cx="916" cy="409" r="6.3" fill="#2f5a28"/><circle cx="777" cy="400" r="6.5" fill="#2f5a28"/><circle cx="944" cy="410" r="6.6" fill="#3b6e31"/><circle cx="782" cy="465" r="8.4" fill="#47803a"/><circle cx="861" cy="461" r="8.9" fill="#24461f"/><circle cx="881" cy="370" r="6.3" fill="#47803a"/><circle cx="972" cy="465" r="7.0" fill="#1d3a1a"/><circle cx="950" cy="435" r="9.9" fill="#47803a"/><circle cx="818" cy="451" r="9.8" fill="#3b6e31"/><circle cx="978" cy="468" r="5.4" fill="#3b6e31"/><circle cx="986" cy="440" r="5.3" fill="#47803a"/><circle cx="799" cy="469" r="9.0" fill="#24461f"/><circle cx="966" cy="440" r="7.8" fill="#1d3a1a"/><circle cx="938" cy="464" r="6.3" fill="#24461f"/><circle cx="818" cy="382" r="8.7" fill="#3b6e31"/><circle cx="796" cy="453" r="9.7" fill="#2f5a28"/><circle cx="894" cy="458" r="6.2" fill="#47803a"/><circle cx="844" cy="460" r="9.6" fill="#1d3a1a"/><circle cx="976" cy="417" r="5.5" fill="#47803a"/><circle cx="795" cy="427" r="6.5" fill="#2f5a28"/><circle cx="779" cy="383" r="10.3" fill="#24461f"/><circle cx="837" cy="401" r="5.4" fill="#47803a"/><circle cx="872" cy="383" r="10.9" fill="#1d3a1a"/><circle cx="823" cy="417" r="10.8" fill="#24461f"/><circle cx="787" cy="464" r="9.8" fill="#3b6e31"/><circle cx="885" cy="409" r="10.1" fill="#1d3a1a"/><circle cx="785" cy="460" r="6.2" fill="#3b6e31"/><circle cx="979" cy="421" r="5.7" fill="#47803a"/><circle cx="808" cy="459" r="6.1" fill="#2f5a28"/><circle cx="843" cy="457" r="6.6" fill="#24461f"/><circle cx="930" cy="364" r="6.9" fill="#47803a"/><circle cx="795" cy="450" r="8.6" fill="#47803a"/><circle cx="787" cy="397" r="10.1" fill="#3b6e31"/><circle cx="822" cy="384" r="10.2" fill="#24461f"/><circle cx="922" cy="429" r="6.9" fill="#1d3a1a"/><circle cx="946" cy="426" r="10.6" fill="#47803a"/><circle cx="947" cy="431" r="7.7" fill="#2f5a28"/><circle cx="827" cy="429" r="10.9" fill="#3b6e31"/><circle cx="800" cy="378" r="5.9" fill="#47803a"/><circle cx="810" cy="462" r="7.2" fill="#47803a"/><circle cx="949" cy="438" r="10.3" fill="#24461f"/><circle cx="861" cy="465" r="6.1" fill="#3b6e31"/><circle cx="844" cy="395" r="5.1" fill="#24461f"/><circle cx="888" cy="445" r="5.5" fill="#3b6e31"/><circle cx="952" cy="467" r="6.0" fill="#47803a"/><circle cx="992" cy="440" r="11.0" fill="#24461f"/><circle cx="941" cy="469" r="5.7" fill="#1d3a1a"/><circle cx="922" cy="444" r="8.7" fill="#3b6e31"/><circle cx="962" cy="440" r="10.3" fill="#2f5a28"/><circle cx="972" cy="443" r="6.9" fill="#2f5a28"/><circle cx="938" cy="422" r="8.2" fill="#1d3a1a"/><circle cx="972" cy="412" r="7.4" fill="#3b6e31"/><circle cx="834" cy="408" r="5.1" fill="#2f5a28"/><circle cx="972" cy="418" r="8.4" fill="#3b6e31"/><circle cx="861" cy="404" r="5.2" fill="#47803a"/><circle cx="785" cy="469" r="10.9" fill="#3b6e31"/><circle cx="906" cy="396" r="5.5" fill="#3b6e31"/><circle cx="879" cy="432" r="7.9" fill="#47803a"/><circle cx="945" cy="382" r="6.4" fill="#3b6e31"/><circle cx="800" cy="374" r="7.4" fill="#47803a"/><circle cx="923" cy="423" r="10.8" fill="#3b6e31"/><circle cx="774" cy="400" r="9.5" fill="#2f5a28"/><circle cx="777" cy="406" r="5.7" fill="#24461f"/><circle cx="968" cy="436" r="8.7" fill="#2f5a28"/><circle cx="935" cy="435" r="10.7" fill="#24461f"/><circle cx="896" cy="438" r="9.3" fill="#47803a"/><circle cx="805" cy="411" r="6.3" fill="#3b6e31"/><circle cx="879" cy="368" r="6.0" fill="#3b6e31"/><circle cx="886" cy="420" r="6.8" fill="#1d3a1a"/><circle cx="844" cy="405" r="7.5" fill="#24461f"/><circle cx="833" cy="437" r="6.8" fill="#2f5a28"/><circle cx="789" cy="384" r="8.7" fill="#24461f"/><circle cx="822" cy="424" r="7.9" fill="#47803a"/><circle cx="812" cy="454" r="11.0" fill="#1d3a1a"/><circle cx="846" cy="381" r="8.2" fill="#2f5a28"/><circle cx="794" cy="434" r="10.5" fill="#3b6e31"/><circle cx="979" cy="456" r="7.5" fill="#24461f"/><circle cx="955" cy="390" r="8.5" fill="#47803a"/><circle cx="839" cy="461" r="8.8" fill="#3b6e31"/><circle cx="952" cy="376" r="6.4" fill="#3b6e31"/><circle cx="969" cy="438" r="9.2" fill="#47803a"/><circle cx="843" cy="414" r="10.7" fill="#24461f"/><circle cx="810" cy="372" r="8.1" fill="#47803a"/><circle cx="930" cy="368" r="9.1" fill="#3b6e31"/><circle cx="946" cy="462" r="9.2" fill="#24461f"/><circle cx="884" cy="460" r="9.9" fill="#24461f"/><circle cx="786" cy="395" r="6.6" fill="#24461f"/><circle cx="970" cy="469" r="5.1" fill="#2f5a28"/><circle cx="818" cy="392" r="9.4" fill="#3b6e31"/><circle cx="954" cy="399" r="7.3" fill="#47803a"/><circle cx="861" cy="380" r="8.0" fill="#24461f"/><circle cx="940" cy="457" r="6.8" fill="#3b6e31"/><circle cx="947" cy="441" r="7.6" fill="#2f5a28"/><circle cx="818" cy="417" r="7.6" fill="#3b6e31"/><circle cx="845" cy="462" r="10.7" fill="#1d3a1a"/><circle cx="842" cy="430" r="6.5" fill="#47803a"/><circle cx="789" cy="412" r="8.7" fill="#2f5a28"/><circle cx="908" cy="396" r="10.6" fill="#2f5a28"/><circle cx="910" cy="439" r="10.6" fill="#3b6e31"/><circle cx="920" cy="460" r="8.0" fill="#24461f"/><circle cx="915" cy="363" r="8.4" fill="#2f5a28"/><circle cx="807" cy="393" r="10.1" fill="#24461f"/><circle cx="949" cy="400" r="10.2" fill="#47803a"/><circle cx="919" cy="462" r="5.5" fill="#2f5a28"/><circle cx="972" cy="447" r="9.5" fill="#2f5a28"/><circle cx="922" cy="391" r="8.6" fill="#3b6e31"/><circle cx="936" cy="447" r="10.1" fill="#2f5a28"/><circle cx="809" cy="390" r="10.7" fill="#2f5a28"/><circle cx="924" cy="470" r="5.3" fill="#3b6e31"/><circle cx="928" cy="436" r="10.1" fill="#24461f"/><circle cx="961" cy="451" r="7.4" fill="#47803a"/><circle cx="893" cy="421" r="7.2" fill="#1d3a1a"/><circle cx="959" cy="447" r="5.2" fill="#2f5a28"/><circle cx="851" cy="394" r="7.2" fill="#2f5a28"/><circle cx="981" cy="441" r="7.3" fill="#47803a"/><circle cx="929" cy="466" r="6.1" fill="#3b6e31"/><circle cx="812" cy="423" r="5.1" fill="#24461f"/><circle cx="813" cy="454" r="9.4" fill="#47803a"/><circle cx="882" cy="365" r="6.8" fill="#1d3a1a"/><circle cx="807" cy="472" r="8.7" fill="#3b6e31"/><circle cx="850" cy="411" r="5.8" fill="#24461f"/><circle cx="937" cy="464" r="9.3" fill="#2f5a28"/><circle cx="796" cy="401" r="8.3" fill="#24461f"/><circle cx="878" cy="469" r="8.2" fill="#2f5a28"/><circle cx="958" cy="394" r="7.0" fill="#24461f"/><circle cx="933" cy="367" r="7.6" fill="#47803a"/><circle cx="801" cy="374" r="6.1" fill="#3b6e31"/><circle cx="823" cy="444" r="8.2" fill="#3b6e31"/><circle cx="808" cy="404" r="9.1" fill="#47803a"/><circle cx="918" cy="425" r="7.1" fill="#47803a"/><circle cx="845" cy="421" r="8.3" fill="#3b6e31"/><circle cx="898" cy="456" r="8.0" fill="#24461f"/><circle cx="787" cy="435" r="6.2" fill="#2f5a28"/><circle cx="802" cy="442" r="8.6" fill="#24461f"/><circle cx="891" cy="399" r="10.6" fill="#24461f"/><circle cx="947" cy="430" r="8.3" fill="#3b6e31"/><circle cx="911" cy="394" r="10.3" fill="#3b6e31"/><circle cx="817" cy="416" r="6.7" fill="#24461f"/><circle cx="970" cy="401" r="7.5" fill="#24461f"/><circle cx="848" cy="428" r="10.5" fill="#3b6e31"/><circle cx="786" cy="416" r="5.5" fill="#1d3a1a"/><circle cx="948" cy="370" r="6.2" fill="#2f5a28"/><circle cx="954" cy="389" r="10.5" fill="#24461f"/><circle cx="995" cy="381" r="5.0" fill="#3b6e31"/><circle cx="887" cy="419" r="5.4" fill="#47803a"/><circle cx="914" cy="435" r="8.8" fill="#47803a"/><circle cx="926" cy="370" r="5.4" fill="#2f5a28"/><circle cx="868" cy="375" r="5.6" fill="#47803a"/><circle cx="843" cy="399" r="6.7" fill="#47803a"/><circle cx="902" cy="425" r="8.7" fill="#47803a"/><circle cx="985" cy="391" r="9.6" fill="#47803a"/><circle cx="915" cy="447" r="8.6" fill="#2f5a28"/><circle cx="888" cy="420" r="6.5" fill="#47803a"/><circle cx="872" cy="470" r="11.0" fill="#47803a"/><circle cx="892" cy="425" r="8.4" fill="#2f5a28"/><circle cx="829" cy="427" r="8.4" fill="#47803a"/><circle cx="985" cy="420" r="7.0" fill="#3b6e31"/><circle cx="806" cy="468" r="10.1" fill="#2f5a28"/><circle cx="890" cy="429" r="6.6" fill="#2f5a28"/><circle cx="841" cy="457" r="9.8" fill="#3b6e31"/><circle cx="913" cy="383" r="7.6" fill="#3b6e31"/><circle cx="777" cy="376" r="10.2" fill="#24461f"/><circle cx="967" cy="440" r="6.1" fill="#2f5a28"/><circle cx="854" cy="433" r="7.3" fill="#1d3a1a"/><circle cx="983" cy="417" r="8.0" fill="#3b6e31"/><circle cx="948" cy="377" r="5.3" fill="#24461f"/><circle cx="858" cy="379" r="9.1" fill="#24461f"/><circle cx="895" cy="469" r="7.1" fill="#3b6e31"/><circle cx="968" cy="385" r="7.1" fill="#24461f"/><circle cx="941" cy="427" r="7.9" fill="#47803a"/><circle cx="867" cy="442" r="7.4" fill="#24461f"/><circle cx="871" cy="419" r="9.5" fill="#24461f"/><circle cx="834" cy="377" r="7.7" fill="#3b6e31"/><circle cx="941" cy="460" r="6.9" fill="#3b6e31"/><circle cx="970" cy="412" r="10.5" fill="#24461f"/><circle cx="950" cy="403" r="7.3" fill="#47803a"/><circle cx="957" cy="442" r="7.6" fill="#3b6e31"/><circle cx="968" cy="429" r="8.7" fill="#1d3a1a"/><circle cx="834" cy="400" r="5.2" fill="#2f5a28"/><circle cx="908" cy="447" r="6.4" fill="#47803a"/><circle cx="850" cy="408" r="7.5" fill="#24461f"/><circle cx="881" cy="466" r="10.0" fill="#1d3a1a"/><circle cx="942" cy="416" r="9.5" fill="#3b6e31"/><circle cx="814" cy="402" r="5.9" fill="#47803a"/><circle cx="931" cy="425" r="9.0" fill="#1d3a1a"/><circle cx="944" cy="450" r="10.8" fill="#1d3a1a"/><circle cx="937" cy="402" r="8.0" fill="#24461f"/><circle cx="937" cy="437" r="6.5" fill="#47803a"/><circle cx="926" cy="459" r="8.2" fill="#24461f"/><circle cx="873" cy="437" r="8.4" fill="#2f5a28"/><circle cx="780" cy="454" r="9.6" fill="#2f5a28"/><circle cx="841" cy="398" r="7.7" fill="#2f5a28"/><circle cx="832" cy="370" r="5.4" fill="#1d3a1a"/><circle cx="795" cy="445" r="6.5" fill="#1d3a1a"/><circle cx="950" cy="374" r="8.7" fill="#2f5a28"/><circle cx="814" cy="457" r="8.1" fill="#2f5a28"/><circle cx="819" cy="367" r="7.9" fill="#3b6e31"/><circle cx="830" cy="408" r="5.8" fill="#3b6e31"/><circle cx="919" cy="439" r="8.7" fill="#3b6e31"/><circle cx="792" cy="458" r="7.0" fill="#24461f"/><circle cx="967" cy="410" r="6.2" fill="#2f5a28"/><circle cx="781" cy="446" r="7.2" fill="#24461f"/><circle cx="960" cy="444" r="9.9" fill="#1d3a1a"/><circle cx="885" cy="402" r="9.2" fill="#2f5a28"/><circle cx="802" cy="386" r="7.7" fill="#47803a"/><circle cx="876" cy="409" r="10.7" fill="#1d3a1a"/><circle cx="826" cy="433" r="6.6" fill="#24461f"/><circle cx="830" cy="438" r="7.0" fill="#3b6e31"/><circle cx="947" cy="441" r="5.7" fill="#47803a"/><circle cx="945" cy="465" r="10.8" fill="#1d3a1a"/><circle cx="919" cy="376" r="6.1" fill="#2f5a28"/><circle cx="897" cy="368" r="9.5" fill="#3b6e31"/><circle cx="777" cy="424" r="9.0" fill="#47803a"/><circle cx="772" cy="402" r="6.2" fill="#2f5a28"/><circle cx="796" cy="396" r="7.4" fill="#47803a"/><circle cx="975" cy="374" r="7.4" fill="#47803a"/><circle cx="952" cy="444" r="8.6" fill="#3b6e31"/><circle cx="984" cy="448" r="10.1" fill="#1d3a1a"/><circle cx="987" cy="393" r="9.6" fill="#3b6e31"/><circle cx="935" cy="465" r="6.1" fill="#47803a"/><circle cx="875" cy="419" r="5.8" fill="#2f5a28"/><circle cx="953" cy="428" r="7.6" fill="#1d3a1a"/><circle cx="852" cy="471" r="10.9" fill="#24461f"/><circle cx="951" cy="418" r="6.6" fill="#24461f"/><circle cx="930" cy="391" r="7.6" fill="#47803a"/><circle cx="883" cy="415" r="10.8" fill="#24461f"/><circle cx="830" cy="445" r="5.6" fill="#3b6e31"/><circle cx="907" cy="379" r="8.0" fill="#2f5a28"/><circle cx="922" cy="415" r="5.2" fill="#2f5a28"/><circle cx="911" cy="406" r="6.0" fill="#1d3a1a"/><circle cx="931" cy="413" r="7.3" fill="#3b6e31"/><circle cx="868" cy="438" r="5.2" fill="#47803a"/><circle cx="782" cy="461" r="6.1" fill="#24461f"/><circle cx="889" cy="397" r="9.6" fill="#24461f"/>
+  <rect x="852" y="402" width="30" height="20" rx="3" fill="#f7d3dd" stroke="#888" stroke-width="1"/>
+
+  <!-- ground -->
+  <rect x="0" y="470" width="1000" height="22" fill="#a7a2a0"/>
+  <rect x="0" y="492" width="1000" height="108" fill="#4a4a50"/>
+  <g stroke="#e9e6e0" stroke-width="3" opacity=".8"><path d="M140,600 L230,492 M430,600 L470,492 M760,600 L720,492"/></g>
+
+  <!-- the lift moves along the wet edge of the paint -->
+  <g transform="translate(-30 488)">
+    <animateTransform attributeName="transform" type="translate" values="-30 488;-30 488;905 488;905 488;1120 488;1120 488" keyTimes="0;0.1667;0.6667;0.6867;0.7267;1" dur="12s" repeatCount="indefinite"/>
+    <g class="mural__lift">
+  <rect x="0" y="-22" width="90" height="16" rx="2" fill="#2f9a3d"/>
+  <circle cx="16" cy="-5" r="6" fill="#222"/><circle cx="74" cy="-5" r="6" fill="#222"/>
+  <g stroke="#bfc3c4" stroke-width="3"><path d="M6,-22 L84,-42 M6,-42 L84,-22" /><path d="M6,-42 L84,-62 M6,-62 L84,-42" /><path d="M6,-62 L84,-82 M6,-82 L84,-62" /><path d="M6,-82 L84,-102 M6,-102 L84,-82" /><path d="M6,-102 L84,-122 M6,-122 L84,-102" /></g>
+  <rect x="-4" y="-130" width="98" height="8" fill="#2f9a3d"/>
+  <path d="M-4,-130 V-158 H94 V-130 M-4,-146 H94 M46,-158 V-130" fill="none" stroke="#2f9a3d" stroke-width="3"/>
+  <g fill="#2b2b33"><circle cx="24" cy="-178" r="6"/><rect x="17" y="-172" width="14" height="30" rx="5"/>
+     <circle cx="62" cy="-180" r="6"/><rect x="55" y="-174" width="14" height="32" rx="5"/>
+     <path d="M66,-168 L86,-196" stroke="#2b2b33" stroke-width="4" stroke-linecap="round"/>
+     <rect x="80" y="-206" width="14" height="10" rx="2" fill="#f2a6b8"/></g>
+</g>
+  </g>
+  <g transform="translate(60,520) scale(1.1)"><path d="M-9,0 L-3,-30 L3,-30 L9,0 Z" fill="#f2672e"/><path d="M-6.6,-11 L-4.6,-19 L4.6,-19 L6.6,-11 Z" fill="#f4efe9"/><rect x="-12" y="-2" width="24" height="4" rx="1" fill="#e2541f"/></g><g transform="translate(185,498) scale(0.9)"><path d="M-9,0 L-3,-30 L3,-30 L9,0 Z" fill="#f2672e"/><path d="M-6.6,-11 L-4.6,-19 L4.6,-19 L6.6,-11 Z" fill="#f4efe9"/><rect x="-12" y="-2" width="24" height="4" rx="1" fill="#e2541f"/></g><g transform="translate(300,540) scale(1.2)"><path d="M-9,0 L-3,-30 L3,-30 L9,0 Z" fill="#f2672e"/><path d="M-6.6,-11 L-4.6,-19 L4.6,-19 L6.6,-11 Z" fill="#f4efe9"/><rect x="-12" y="-2" width="24" height="4" rx="1" fill="#e2541f"/></g><g transform="translate(520,505) scale(0.95)"><path d="M-9,0 L-3,-30 L3,-30 L9,0 Z" fill="#f2672e"/><path d="M-6.6,-11 L-4.6,-19 L4.6,-19 L6.6,-11 Z" fill="#f4efe9"/><rect x="-12" y="-2" width="24" height="4" rx="1" fill="#e2541f"/></g><g transform="translate(640,560) scale(1.3)"><path d="M-9,0 L-3,-30 L3,-30 L9,0 Z" fill="#f2672e"/><path d="M-6.6,-11 L-4.6,-19 L4.6,-19 L6.6,-11 Z" fill="#f4efe9"/><rect x="-12" y="-2" width="24" height="4" rx="1" fill="#e2541f"/></g><g transform="translate(930,525) scale(1.15)"><path d="M-9,0 L-3,-30 L3,-30 L9,0 Z" fill="#f2672e"/><path d="M-6.6,-11 L-4.6,-19 L4.6,-19 L6.6,-11 Z" fill="#f4efe9"/><rect x="-12" y="-2" width="24" height="4" rx="1" fill="#e2541f"/></g>
+</svg>
+        <figcaption>Figure 2, illustrated: the Melrose Avenue wall repainted from purple to pink, March to April 2026</figcaption>
+      </figure>
+      <p>In March 2026, a mural on Los Angeles’s beloved Melrose Avenue began to change color. Over several days, a wall of purple, the color that had defined Olivia Rodrigo’s first two albums, was gradually painted over into pink. By April 2, the word “love” on the wall was covered with a new phrase: <i>you seem pretty sad for a girl so in love,</i> the title of her third album. Passerbyer watched an artist’s identity and brand image being repainted, one coat at a time.</p>
+      <p>Rodrigo transitions away from a color she had owned for five years, a color that was her entire brand, and affiliated herself with a new one, publicly and gradually, on a wall. Even the album title broke her habit of one-word album names. Rodrigo describes the record as her “first time being in an adult relationship.” Before a single song was released to the public, she stages these moments that show change and evolution in her art and her own personal growth. The two halves of the rollout also use opposite media. The Instagram wipe happened instantly, on screens, for her followers; the mural changed slowly, in paint, for anyone walking by. Following McLuhan, the medium shapes the message: the feed announced a clean break, but the wall made the change gradual and physical, closer to how growing up actually happens.</p>
+      <p class="essay__more"><a href="#essay">Read the full essay &rarr;</a></p>
+    </article>
+  </section>
+
+  <section class="essay essay--mag" id="albums" role="dialog" aria-modal="true" aria-labelledby="albums-title">
+    <a class="essay__backdrop" href="#" aria-label="Close"></a>
+    <article class="mag book">
+      <svg class="mag__defs" width="0" height="0" aria-hidden="true">
+        <defs>
+          <linearGradient id="book-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f3e2a6"/><stop offset=".45" stop-color="#c9a44f"/><stop offset="1" stop-color="#8a6a26"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="book__ribbon" aria-hidden="true"></div>
+
+      <figure class="book__photo">
+        <video src="images/albums/swing.mp4" poster="images/albums/swing-poster.jpg" autoplay muted loop playsinline aria-label="Rodrigo swinging upside down on a park swing during the album cover shoot"></video>
+        <figcaption>Video: @ohteen on Instagram</figcaption>
+      </figure>
+
+      <figure class="book__covers">
+        <img class="book__cover book__cover--guts" src="images/cover-guts.jpg" alt="The GUTS album cover">
+        <img class="book__cover book__cover--swing" src="images/cover-swing.jpg" alt="The you seem pretty sad for a girl so in love album cover">
+        <figcaption>Figure 1: the <i>GUTS</i> cover (left) and the <i>you seem pretty sad</i> cover (right)</figcaption>
+      </figure>
+
+      <div class="book__stamp-wrap"><div class="book__stamp"><h1 class="book__title" id="albums-title">Two<br>Album<br>Covers</h1></div></div>
+
+      <div class="book__note">
+        <div class="book__tape" aria-hidden="true"></div>
+        <p>The GUTS World Tour, her previous tour, ended in August 2025. Rodrigo marked that moment as the end of the “GUTS era,” not just the end of a tour. This phrasing completes an era in her life not solely a run of shows. On April 1, 2026, she archived every post on her Instagram, renewing her profile into a blank slate. Erasing her feed is now new: she cleared her page before her debut, <i>SOUR</i>, as well. The wipe is Rodrigo’s ritual for beginning again, but what matters is what replaces it each time. The new feed opened with a single image of her hanging upside down on a park swing in a pale pink babydoll dress and black Mary Janes, facing the sky, her new album cover. The pose and outfit choices are all props of childhood: the playground swing, her dress collar, and the shoes. Furthermore, none of these elements are presented at rest. She swings almost to the point of tipping over, and the photograph catches her mid-motion, on the cusp of falling. Her face is turned up towards the sky rather than posed at the camera, so the image does not pose her for the viewer. It catches her in a private moment of motion, as we have walked in rather than being shown. This album cover is characterized by imbalance and motion and Rodrigo stages the distortion purposefully. This is a progression from the stillness of her previous album cover where she’s lying down to now being airborne and off-kilter, the way growing up feels.</p>
+        <p class="book__meta">The albums &middot; from “Unraveling on a World Stage” by Fiori Lee <a href="#essay">Read the full essay &rarr;</a></p>
+      </div>
+      <svg class="book__star book__star--a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z"/></svg>
+      <svg class="book__star book__star--b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z"/></svg>
+
+      <a class="essay__close mag__close" href="#" aria-label="Close">Close <span aria-hidden="true">&times;</span></a>
+    </article>
+  </section>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
