@@ -5,7 +5,7 @@
    ========================================================== */
 
 :root {
-  --bar-h: clamp(56px, 4.5vw, 90px);
+  --bar-h: clamp(40px, 3vw, 58px);
   --bar-pink: #fcb0c9;
   --ink: #231a1f;
 
@@ -40,25 +40,9 @@ body {
   z-index: 10;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;     /* only the essay button sits in the flow; the logo is centred */
   padding: 0 3.5vw;
   background: var(--bar-pink);
-}
-
-.topbar__menu {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 30px;
-  padding: 6px 0;
-  background: none;
-  border: 0;
-  cursor: pointer;
-}
-.topbar__menu span {
-  display: block;
-  height: 2px;
-  background: var(--ink);
 }
 
 .topbar__logo {
@@ -66,17 +50,17 @@ body {
   left: 50%;
   transform: translateX(-50%);
   font-family: "Snell Roundhand", "Brush Script MT", "Segoe Script", cursive;
-  font-size: calc(var(--bar-h) * .62);
+  font-size: calc(var(--bar-h) * .55);
   line-height: 1;
   color: var(--ink);
   text-decoration: none;
 }
 
 .topbar__essay {
-  padding: .55em 1.3em;
+  padding: .45em 1.1em;
   border: 1.5px solid var(--ink);
-  border-radius: 12px;
-  font-size: clamp(.8rem, 1vw, 1rem);
+  border-radius: 10px;
+  font-size: clamp(.7rem, .8vw, .85rem);
   font-weight: 600;
   letter-spacing: .04em;
   text-transform: uppercase;
